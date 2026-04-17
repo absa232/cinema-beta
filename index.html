@@ -18,6 +18,7 @@
             --chat-light-bg: #fff0f3;
             --memory-bubble-bg: #fff0f3;
             --gold-accent: #d4af37;
+            --text-light: #aaa;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -196,6 +197,7 @@
             font-size: 1.8rem;
             margin-bottom: 5px;
             animation: pulse-heart 2s infinite;
+            font-family: 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', 'Segoe UI Symbol', 'EmojiOne Color', 'Android Emoji', sans-serif;
         }
 
         @keyframes pulse-heart {
@@ -276,14 +278,201 @@
         }
 
         #chat-header { height: 60px; display: flex; align-items: center; justify-content: center; background: white; font-family: 'Dancing Script'; font-size: 1.5rem; color: var(--heart-red); border-bottom: 1px solid #eee; flex-shrink: 0; }
-        #chat-messages { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-        .msg { position: relative; font-family: 'Poppins', sans-serif; padding: 12px 15px 26px; border-radius: 18px; font-size: 0.85rem; max-width: 85%; min-width: 70px; overflow-wrap: break-word; line-height: 1.4; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        #chat-messages { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+        .msg { position: relative; font-family: 'Poppins', sans-serif; padding: 12px 15px 12px; border-radius: 18px; font-size: 0.85rem; max-width: 85%; min-width: 70px; overflow-wrap: break-word; line-height: 1.4; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
         .msg.me { align-self: flex-end; background: var(--heart-red); color: white; border-bottom-right-radius: 2px; }
         .msg.them { align-self: flex-start; background: white; color: #444; border-bottom-left-radius: 2px; border: 1px solid #ffe1e6; }
 
-        .msg-time { position: absolute; right: 10px; bottom: 6px; font-size: 0.68rem; line-height: 1; opacity: 0.95; }
+        .msg.movie-selection {
+            align-self: center;
+            width: 95%;
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
+            box-shadow: none;
+            border: none;
+        }
+
+        .msg.movie-selection .notif-whisper-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            animation: fadeIn 1s ease-out;
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .msg.movie-selection .whisper-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .msg.movie-selection .whisper-top-row::before,
+        .msg.movie-selection .whisper-top-row::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to var(--direction, right), var(--primary-pink), transparent);
+        }
+        .msg.movie-selection .whisper-top-row::before { --direction: left; }
+
+        .msg.movie-selection .whisper-top-row span {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--velvet-berry);
+            white-space: nowrap;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        .msg.movie-selection .notif-movie-name {
+            margin-top: 2px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--heart-red);
+            text-align: center;
+            line-height: 1.2;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5), 0 0 20px rgba(255, 77, 109, 0.2);
+            word-break: break-word;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-time { align-self: flex-end; font-size: 0.68rem; line-height: 1; opacity: 0.95; margin-top: 6px; }
         .msg.me .msg-time { color: #ffe1ec; text-shadow: 0 0 3px rgba(0,0,0,0.3); }
         .msg.them .msg-time { color: #888; }
+
+
+
+        .msg .heart-pill {
+            position: absolute;
+            bottom: -10px;
+            left: 10px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            z-index: 11;
+            animation: heartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            user-select: none;
+            pointer-events: auto;
+            line-height: 1;
+            will-change: transform;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .msg.me .heart-pill {
+            left: 10px;
+            right: auto;
+            background: white;
+            color: var(--heart-red);
+            border: 1.5px solid var(--heart-red);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .msg.me .heart-pill.hearted {
+            display: flex;
+            opacity: 1;
+            background: white;
+            color: var(--heart-red);
+            border: 1.5px solid var(--heart-red);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+       
+        .msg.them .heart-pill {
+            left: 10px;
+            right: auto;
+            background: var(--velvet-berry);
+            color: var(--heart-red);
+            border: 1.5px solid rgba(255, 77, 109, 0.4);
+            box-shadow: 0 4px 8px rgba(100, 10, 35, 0.3);
+            border: none;
+        }
+
+        .msg.them:hover .heart-pill {
+            display: flex;
+            opacity: 1;
+        }
+        .msg.them:hover .heart-pill:not(.hearted) {
+            background: #ffffff;
+            border: 1px solid #dcdcdc;
+            color: #ccc;
+        }
+        .msg.them .heart-pill.hearted {
+            display: flex;
+            opacity: 1;
+            background: var(--velvet-berry);
+            color: var(--heart-red);
+            box-shadow: 0 4px 8px rgba(100, 10, 35, 0.3);
+            border: none;
+        }
+        .msg.me .heart-pill.hearted {
+            display: flex;
+            opacity: 1;
+            background: white;
+            color: var(--heart-red);
+            border: 1.5px solid var(--heart-red);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .msg.me .heart-pill.hearted span {
+            text-shadow: 0 0 8px rgba(255, 77, 109, 0.8);
+            filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.6));
+            transform: scale(1.1);
+        }
+        .heart-pill.heartbeat {
+            animation: heartBeat 0.6s ease forwards;
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(0.98); }
+            75% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes heartReact {
+            0% { box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-50%) scale(1); }
+            25% { box-shadow: 0 8px 30px rgba(255,77,109,0.8); transform: translateY(-50%) scale(1.4); }
+            50% { box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-50%) scale(1.1); }
+            75% { box-shadow: 0 8px 30px rgba(255,77,109,0.8); transform: translateY(-50%) scale(1.3); }
+            100% { box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-50%) scale(1.2); }
+        }
+
+
+
+        .small-heart {
+            position: absolute;
+            font-size: 0.8rem;
+            color: var(--heart-red);
+            pointer-events: none;
+            animation: floatUpSmall 1s ease-out forwards;
+            z-index: 10;
+            font-family: 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', 'Segoe UI Symbol', 'EmojiOne Color', 'Android Emoji', sans-serif;
+        }
+
+        @keyframes floatUpSmall {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx, 0), var(--ty, -50px)) scale(0.5); }
+        }
 
         .date-separator {
             text-align: center;
@@ -614,7 +803,7 @@
         .reaction-popup.them-pill { background: var(--her-berry); border-color: var(--heart-red); }
         .inner-content { display: flex; flex-direction: row; align-items: center; gap: 12px; }
         .sender-tag { font-size: 0.55rem; color: rgba(255,255,255,0.7); font-weight: 800; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: 'Poppins'; text-transform: uppercase; }
-        .reaction-emoji { font-size: 2.5rem; display: inline-block; margin-top: 5px; font-family: 'Noto Color Emoji', sans-serif;} 
+        .reaction-emoji { font-size: 2.5rem; display: inline-block; margin-top: 5px; font-family: 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', 'Segoe UI Symbol', 'EmojiOne Color', 'Android Emoji', sans-serif; }
         .reaction-text { color: white; font-size: 1.2rem; font-weight: 600; white-space: nowrap; font-family: 'Poppins', sans-serif; margin-top: 5px; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);}
 
         #esc-hint { position: absolute; top: 40px; left: 50%; transform: translate(-50%, -50%); color: white; font-family: 'Poppins', sans-serif; text-transform: uppercase; font-weight: 600; font-size: 0.75rem; letter-spacing: 3px; background: rgba(0, 0, 0, 0.6); padding: 12px 35px; border-radius: 50px; border: 2.5px solid white; text-shadow: 0 2px 4px rgba(0,0,0,0.8); opacity: 0; pointer-events: none; transition: 1.2s; z-index: 1000; white-space: nowrap; backdrop-filter: blur(5px); }
@@ -1281,6 +1470,170 @@
             90% { opacity: 0.8; }
             100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
         }
+
+        /* REACTION NOTIFICATION */
+        .reaction-notification {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--velvet-berry);
+            border: 1px solid rgba(255, 77, 109, 0.4);
+            color: white;
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            z-index: 10015;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            word-wrap: break-word;
+            max-width: 400px;
+        }
+        .reaction-notification.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FOLDER BOX */
+        .folder {
+            margin-bottom: 12px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+            opacity: 0;
+            animation: romanticFadeInCard 0.4s ease forwards;
+        }
+
+        .episode-item,
+        .standalone-link {
+            opacity: 0;
+            animation: romanticFadeInCard 0.4s ease forwards;
+        }
+
+        .folder:has(.folder-header:hover) {
+            border-color: var(--heart-red);
+        }
+
+        .folder-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #fff;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .folder-header:hover {
+            background: var(--soft-pink);
+        }
+
+        .folder-icon {
+            font-size: 1.3rem;
+            margin-right: 15px;
+            /* Using the requested folder icon */
+        }
+
+        .folder,
+        .standalone-link,
+        .episode-item {
+            opacity: 0;
+            animation: romanticFadeInCard 0.4s ease forwards;
+        }
+
+        .folder-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            flex: 1;
+        }
+
+        .arrow-icon {
+            font-size: 0.7rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* EPISODE LIST (Accordion) */
+        .episode-list {
+            max-height: 0;
+            overflow: hidden;
+            background: #fafafa;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .episode-item {
+            padding: 12px 20px 12px 50px;
+            font-size: 0.85rem;
+            color: #666;
+            cursor: pointer;
+            border-top: 1px solid #f5f5f5;
+            display: flex;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .episode-item:hover {
+            color: var(--heart-red);
+            background: #fff;
+            padding-left: 55px;
+        }
+
+        .episode-item::before {
+            content: "•";
+            margin-right: 12px;
+            color: var(--heart-red);
+            font-weight: bold;
+        }
+
+        /* STANDALONE LINK (No underscore) */
+        .standalone-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #fff;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .standalone-link:hover {
+            border-color: var(--heart-red);
+            color: var(--heart-red);
+            background: var(--soft-pink);
+            transform: translateX(5px);
+        }
+
+        .link-icon {
+            margin-right: 15px;
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        /* OPEN FOLDER STATES */
+        .folder.open {
+            border-color: var(--heart-red);
+        }
+        .folder.open .episode-list {
+            max-height: none;
+            overflow: visible;
+        }
+        .folder.open .arrow-icon {
+            transform: rotate(90deg);
+            color: var(--text-light) !important;
+        }
+
+        .scanner-card::-webkit-scrollbar { width: 4px; }
+        .scanner-card::-webkit-scrollbar-thumb { background: var(--soft-pink); border-radius: 10px; }
     </style>
 </head>
 <body>
@@ -1584,7 +1937,7 @@
         }
 
         let attempts = 0, isLocked = false, isAuthenticated = false;
-        let roomID, mySymbol, myName, partnerName = "My Love", isRemoteChange = false;
+        let roomID, mySymbol, myName, partnerName = "Partner", isRemoteChange = false;
         const video = document.getElementById('main-video'), pBar = document.getElementById('pBar'), playBtn = document.getElementById('playBtn'), fsBtn = document.getElementById('fsBtn'), loader = document.getElementById('video-loader');
         
         let subtitleData = [];
@@ -1916,73 +2269,75 @@
         }
 
         function startSession() {
-            const amOnline = database.ref('.info/connected');
             const userRef = database.ref('rooms/' + roomID + '/online/' + mySymbol);
-            
-            amOnline.on('value', (snap) => {
-                if (snap.val()) {
-                    userRef.onDisconnect().remove();
-                    userRef.set(true);
-                }
+            let presenceInterval = null;
+            let isTabHidden = false;
+
+            const updatePresence = () => {
+                isLocalIdle = isTabHidden;
+                // Include idle status in presence data
+                userRef.set({
+                    lastSeen: Date.now(),
+                    idle: isTabHidden
+                });
+            };
+
+            updatePresence();
+            presenceInterval = setInterval(updatePresence, 10000);
+
+            // Track tab visibility to distinguish idle from disconnect
+            document.addEventListener('visibilitychange', () => {
+                isTabHidden = document.hidden;
+                isLocalIdle = isTabHidden;
+                updatePresence(); // Update presence immediately when visibility changes
             });
 
-            // Ensure disconnect status is applied immediately rather than waiting for server timeout
-            window.addEventListener('beforeunload', () => {
+            // Only remove presence on actual page close/refresh/network disconnect
+            const removePresence = () => {
+                if (presenceInterval) clearInterval(presenceInterval);
                 if (userRef) userRef.remove();
-            });
+            };
+            window.addEventListener('beforeunload', removePresence);
+            window.addEventListener('pagehide', removePresence);
 
             // Pre-load existing data before starting full session
-            Promise.all([
-                // Load room data (player names)
-                database.ref('rooms/' + roomID).once('value').then(snap => {
-                    const d = snap.val();
-                    if(!d) database.ref('rooms/' + roomID).update({ playerX: myName, playerO: "Waiting...", loadingX: false, loadingO: false, videoSrc: "", subtitleSrc: "", modalOpen: true }); 
-                    else if(d['player' + mySymbol] !== myName) database.ref('rooms/' + roomID).update({ ['player' + mySymbol]: myName }); 
-                    if(d && d.modalOpen === undefined) database.ref('rooms/' + roomID).update({ modalOpen: true });
-                }),
-                // Load existing chat messages
-                database.ref('rooms/'+roomID+'/messages').once('value').then(snap => {
-                    const messages = snap.val();
-                    if (messages) {
-                        Object.values(messages).sort((a, b) => a.time - b.time).forEach(m => {
-                            addDateHeaderIfNeeded(m.time);
-                            const div = document.createElement("div");
-                            const timeLabel = new Date(m.time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-                            
-                            if(m.type === 'memory') {
-                                // Memory message bubble
-                                div.className = `msg memory-letter ${m.sender === myName ? 'me' : 'them'}`;
-                                div.onclick = () => showScrapbook(m.title, m.movie, m.images, m.savedDate);
-                                div.innerHTML = `<span class="wax-seal">💌</span>
-                                    <div style="font-family:'Dancing Script', cursive; font-weight:800; color:#444; font-size:1.1rem;">A Shared Memory</div>
-                                    <div style="font-size:0.75rem; color:var(--heart-red); font-weight:500;">click to view memory</div>
-                                    <div class="msg-time" style="margin-top:12px; position:relative; right:0; bottom:0; text-align:right;">${timeLabel}</div>`;
-                            } else {
-                                // Regular text message
-                                div.className = `msg ${m.sender === myName ? 'me' : 'them'}`; 
-                                div.innerHTML = `
-                                    <div style="font-size:0.6rem; font-weight:bold; margin-bottom:4px;">${m.sender===myName?'You':m.sender}</div>
-                                    <div style="margin-bottom:4px; white-space:pre-wrap;">${linkifyText(m.text)}</div>
-                                    <div class="msg-time">${timeLabel}</div>
-                                `;
-                            }
-                            
-                            document.getElementById("chat-messages").appendChild(div);
+            database.ref('rooms/' + roomID).once('value').then(snap => {
+                const d = snap.val();
+                if(!d) {
+                    database.ref('rooms/' + roomID).update({ playerX: myName, playerO: "Waiting...", loadingX: false, loadingO: false, videoSrc: "", subtitleSrc: "", modalOpen: true });
+                } else {
+                    if(d['player' + mySymbol] !== myName) database.ref('rooms/' + roomID).update({ ['player' + mySymbol]: myName });
+                    if(d.modalOpen === undefined) database.ref('rooms/' + roomID).update({ modalOpen: true });
+                }
+
+                const partnerSymbol = (mySymbol === 'X' ? 'O' : 'X');
+                const rawName = d ? (partnerSymbol === 'O' ? d.playerO : d.playerX) : null;
+                partnerName = (rawName && rawName !== "Waiting..." && rawName !== "undefined" && rawName !== null) ? rawName : "Partner";
+
+                return Promise.all([
+                    // Load existing chat messages
+                    database.ref('rooms/'+roomID+'/messages').once('value').then(snap => {
+                        const messages = [];
+                        snap.forEach(child => {
+                            messages.push({ key: child.key, data: child.val() });
+                        });
+                        messages.sort((a, b) => (a.data.time || 0) - (b.data.time || 0));
+                        messages.forEach(({ key, data }) => {
+                            renderChatMessage(data, key);
                         });
                         document.getElementById("chat-messages").scrollTop = document.getElementById("chat-messages").scrollHeight;
-                    }
-                }),
-                // Load shared memory data
-                database.ref('rooms/'+roomID+'/memories').once('value').then(snap => {
-                    const memories = snap.val();
-                    if (memories) {
-                        // Store memories in a global variable for access throughout the session
-                        window.loadedMemories = memories;
-                    } else {
-                        window.loadedMemories = {};
-                    }
-                })
-            ]).then(() => {
+                    }),
+                    // Load shared memory data
+                    database.ref('rooms/'+roomID+'/memories').once('value').then(snap => {
+                        const memories = snap.val();
+                        if (memories) {
+                            window.loadedMemories = memories;
+                        } else {
+                            window.loadedMemories = {};
+                        }
+                    })
+                ]);
+            }).then(() => {
                 // Hide the local setup loader before entering the room
                 toggleSetupLoader(false);
 
@@ -2072,6 +2427,7 @@
         let globalIsFirstLoad = true;
         let globalHasProcessedFirstNotification = false;
         let lastNotificationTime = 0;
+        let isLocalIdle = false;
         const NOTIFICATION_DEBOUNCE = 2000; // 2 seconds minimum between notifications
 
         function initCinemaSync() {
@@ -2086,120 +2442,101 @@
                 const d = snap.val(); if(!d) return;
                 
                 const partnerSymbol = (mySymbol === 'X' ? 'O' : 'X');
-                const isPartnerOnline = (d.online && d.online[partnerSymbol]);
-                
+                const partnerOnlineData = d.online && d.online[partnerSymbol];
+                const now = Date.now();
+                const partnerLastSeen = partnerOnlineData && typeof partnerOnlineData.lastSeen === 'number' ? partnerOnlineData.lastSeen : null;
+                const isPartnerOnline = !!partnerOnlineData && partnerLastSeen !== null && (now - partnerLastSeen) < 15000;
+
                 const rawName = (partnerSymbol === 'O' ? d.playerO : d.playerX);
                 const validName = (rawName && rawName !== "Waiting..." && rawName !== "undefined" && rawName !== null) ? rawName : null;
-                partnerName = validName || "Partner";
-                
+                if (validName) partnerName = validName;
+
                 const statusEl = document.getElementById('status-text');
-                if(isPartnerOnline && validName) {
-                    statusEl.innerText = `${partnerName} is Watching with you ❤️`;
-                } else {
-                    statusEl.innerText = "Waiting for connection... ✨";
+                if (statusEl && !isLocalIdle) {
+                    if (isPartnerOnline && partnerName) {
+                        statusEl.innerText = `${partnerName} is Watching with you ❤️`;
+                        console.log('Status updated to watching with', partnerName);
+                    } else {
+                        statusEl.innerText = "Waiting for connection... ✨";
+                        console.log('Status updated to waiting');
+                    }
                 }
 
-                // Only proceed with notifications if we have a valid partner name
-                if(validName) {
-                    // Show notifications on first load if partner is already online
-                    // This only applies to the second user (O) joining and finding first user already here
-                    if (globalIsFirstLoad && isPartnerOnline && !globalHasProcessedFirstNotification && mySymbol === 'O') {
-                        globalHasProcessedFirstNotification = true;
-                        const alertBox = document.getElementById('presence-alert');
-                        let initialMsg = `Our screen, our story... welcome home, ${myName}. 💖`;
-                        
-                        alertBox.innerText = initialMsg;
-                        alertBox.classList.add('show');
-                        setTimeout(() => alertBox.classList.remove('show'), 5000);
-                        
-                        playSound('user-joined.mp3');
-                        
-                        if(isChatHidden || document.fullscreenElement) {
-                            const fsInd = document.getElementById('fs-typing-indicator');
-                            fsInd.innerHTML = `🔔 ${initialMsg}`;
-                            fsInd.classList.add('visible');
-                            setTimeout(() => fsInd.classList.remove('visible'), 5000);
-                        }
-                        
-                        // Queue second notification for the joining user
-                        const capturedPartnerName = validName;
-                        setTimeout(() => {
-                            alertBox.innerText = `${capturedPartnerName} is already here... 💖`;
-                            alertBox.classList.remove('show');
-                            void alertBox.offsetWidth; // Trigger reflow
-                            alertBox.classList.add('show');
-                            setTimeout(() => alertBox.classList.remove('show'), 5000);
-                            
-                            playSound('user-joined.mp3');
-                            
-                            if(isChatHidden || document.fullscreenElement) {
-                                const fsInd = document.getElementById('fs-typing-indicator');
-                                fsInd.innerHTML = `🔔 ${capturedPartnerName} is already here... 💖`;
-                                fsInd.classList.add('visible');
-                                setTimeout(() => fsInd.classList.remove('visible'), 5000);
-                            }
-                        }, 5000);
-                    }
-                    
-                    const alertBox = document.getElementById('presence-alert');
-                    let showNotif = false;
-                    let msg = "";
-                    let showSecondNotif = false;
-                    let secondMsg = "";
+                const wasPartnerPresent = globalLastOnlineState;
 
-                    function showPresenceNotification(msgText, soundFile) {
+                if (globalIsFirstLoad && isPartnerOnline && !globalHasProcessedFirstNotification && mySymbol === 'O') {
+                    globalHasProcessedFirstNotification = true;
                     const alertBox = document.getElementById('presence-alert');
-                    alertBox.innerText = msgText;
+                    let initialMsg = `Our screen, our story... welcome home, ${myName}. 💖`;
+                    alertBox.innerText = initialMsg;
                     alertBox.classList.add('show');
                     setTimeout(() => alertBox.classList.remove('show'), 5000);
-
+                    playSound('user-joined.mp3');
                     if (isChatHidden || document.fullscreenElement) {
                         const fsInd = document.getElementById('fs-typing-indicator');
-                        fsInd.innerHTML = `🔔 ${msgText}`;
+                        fsInd.innerHTML = `🔔 ${initialMsg}`;
                         fsInd.classList.add('visible');
                         setTimeout(() => fsInd.classList.remove('visible'), 5000);
                     }
-
-                    if (soundFile) playSound(soundFile);
+                    const capturedPartnerName = partnerName;
+                    setTimeout(() => {
+                        if (!capturedPartnerName) return;
+                        alertBox.innerText = `${capturedPartnerName} is already here... 💖`;
+                        alertBox.classList.remove('show');
+                        void alertBox.offsetWidth;
+                        alertBox.classList.add('show');
+                        setTimeout(() => alertBox.classList.remove('show'), 5000);
+                        if (isChatHidden || document.fullscreenElement) {
+                            const fsInd = document.getElementById('fs-typing-indicator');
+                            fsInd.innerHTML = `🔔 ${capturedPartnerName} is already here... 💖`;
+                            fsInd.classList.add('visible');
+                            setTimeout(() => fsInd.classList.remove('visible'), 5000);
+                        }
+                    }, 5000);
                 }
 
-                if (isPartnerOnline) {
-                    if (!globalLastOnlineState && !globalIsFirstLoad) {
-                        // Partner just came online (not on first load)
-                        if (mySymbol === 'X') {
-                            msg = `${validName} joined the room... 💖`;
-                        } else {
-                            msg = `Our screen, our story... welcome home, ${myName}. 💖`;
-                        }
-                        if (mySymbol === 'O') {
-                            showSecondNotif = true;
-                            secondMsg = `${validName} is already here... 💖`;
-                        }
-
-                        showPresenceNotification(msg, 'user-joined.mp3');
-
-                        if (showSecondNotif) {
-                            const capturedSecondMsg = secondMsg;
-                            setTimeout(() => {
-                                showPresenceNotification(capturedSecondMsg, 'user-joined.mp3');
-                            }, 5000);
+                if (!globalIsFirstLoad) {
+                    if (isPartnerOnline && !wasPartnerPresent) {
+                        if (now - lastNotificationTime > NOTIFICATION_DEBOUNCE) {
+                            lastNotificationTime = now;
+                            const alertBox = document.getElementById('presence-alert');
+                            const msg = mySymbol === 'X'
+                                ? `${partnerName} joined the room... 💖`
+                                : `Our screen, our story... welcome home, ${myName}. 💖`;
+                            alertBox.innerText = msg;
+                            alertBox.classList.add('show');
+                            setTimeout(() => alertBox.classList.remove('show'), 5000);
+                            playSound('user-joined.mp3');
+                            if (isChatHidden || document.fullscreenElement) {
+                                const fsInd = document.getElementById('fs-typing-indicator');
+                                fsInd.innerHTML = `🔔 ${msg}`;
+                                fsInd.classList.add('visible');
+                                setTimeout(() => fsInd.classList.remove('visible'), 5000);
+                            }
                         }
                     }
-                } else {
-                    if (globalLastOnlineState === true && !globalIsFirstLoad) {
-                        msg = `The room feels empty without you, ${partnerName}... come back soon. 🥀`;
-                        showPresenceNotification(msg, 'user-disconnected.mp3');
+
+                    if (!isPartnerOnline && wasPartnerPresent) {
+                        if (!isLocalIdle && now - lastNotificationTime > NOTIFICATION_DEBOUNCE) {
+                            lastNotificationTime = now;
+                            const alertBox = document.getElementById('presence-alert');
+                            const msg = `${partnerName} left the room... come back soon. 🥀`;
+                            alertBox.innerText = msg;
+                            alertBox.classList.add('show');
+                            setTimeout(() => alertBox.classList.remove('show'), 5000);
+                            playSound('user-disconnected.mp3');
+                            if (isChatHidden || document.fullscreenElement) {
+                                const fsInd = document.getElementById('fs-typing-indicator');
+                                fsInd.innerHTML = `🔔 ${msg}`;
+                                fsInd.classList.add('visible');
+                                setTimeout(() => fsInd.classList.remove('visible'), 5000);
+                            }
+                        }
                     }
                 }
 
-                globalLastOnlineState = !!isPartnerOnline;
-                    globalLastOnlineState = !!isPartnerOnline; 
-                }
-                
-                // Mark that we've processed the first load
-                if (globalIsFirstLoad) {
-                    globalIsFirstLoad = false;
-                }
+                globalLastOnlineState = isPartnerOnline;
+                if (globalIsFirstLoad) globalIsFirstLoad = false;
 
                 const isEmpty = !d.videoSrc || d.videoSrc === "";
                 const isMyLoad = (mySymbol === 'X' ? d.loadingX : d.loadingO);
@@ -2221,17 +2558,51 @@
                              const readyDiv = document.getElementById('ready-state');
                              readyDiv.style.display = 'flex';
                              isReadyAnimShown = true;
-                             setTimeout(() => { 
+                             autoPlayAfterReady = true;
+                             if (!video.paused) {
+                                 video.pause();
+                             }
+                             setTimeout(() => {
                                  readyDiv.style.display = 'none';
+                                 if (autoPlayAfterReady) {
+                                     autoPlayAfterReady = false;
+                                     video.play().catch(err => console.log('Auto-play after ready animation failed:', err));
+                                 }
                              }, 3000);
                          }
                      }
                 }
             });
 
-            database.ref('rooms/' + roomID + '/videoSrc').on('value', snap => { 
-                if(snap.val()) { video.src = snap.val(); video.load(); } 
-                else { video.src = ""; subtitleData = []; } 
+            database.ref('rooms/' + roomID + '/savedVideoState').on('value', snap => {
+                const d = snap.val();
+                if (!d || !d.savedAt) {
+                    hasSavedVideoStateLoaded = true;
+                    return;
+                }
+
+                if (!hasSavedVideoStateLoaded) {
+                    hasSavedVideoStateLoaded = true;
+                    lastSavedVideoStateTime = d.savedAt;
+                    return;
+                }
+
+                if (d.savedAt === lastSavedVideoStateTime) return;
+
+                const savedTime = typeof d.timestamp === 'number' ? d.timestamp.toFixed(1) : '0.0';
+                const author = d.savedBy === myName ? 'You' : (d.savedBy || 'Your partner');
+                showSaveStateNotification(`💾 ${author} saved the movie at ${savedTime}s`);
+                lastSavedVideoStateTime = d.savedAt;
+            });
+
+            database.ref('rooms/' + roomID + '/videoSrc').on('value', snap => {
+                const newSrc = snap.val();
+                if (newSrc) {
+                    setVideoSrcByUrl(newSrc, true);
+                } else {
+                    video.src = "";
+                    subtitleData = [];
+                }
             });
 
             database.ref('rooms/' + roomID).on('value', snap => { 
@@ -2272,7 +2643,18 @@
                 loader.style.display = 'none';
             };
             video.onloadedmetadata = () => { document.getElementById('durTime').innerText = formatTime(video.duration); };
-            video.addEventListener('play', () => { if(!isRemoteChange) cinemaRef.update({ state: 'play', time: video.currentTime, user: mySymbol }); updatePlayButton(true); showPlaybackRipple(); persistPlaybackState(); });
+            video.addEventListener('play', () => {
+                const readyDiv = document.getElementById('ready-state');
+                if (readyDiv && readyDiv.style.display === 'flex') {
+                    autoPlayAfterReady = true;
+                    video.pause();
+                    return;
+                }
+                if(!isRemoteChange) cinemaRef.update({ state: 'play', time: video.currentTime, user: mySymbol });
+                updatePlayButton(true);
+                showPlaybackRipple();
+                persistPlaybackState();
+            });
             video.addEventListener('pause', () => { if(!isRemoteChange) cinemaRef.update({ state: 'pause', time: video.currentTime, user: mySymbol }); updatePlayButton(false); showPlaybackRipple(); persistPlaybackState(); });
             
             video.ontimeupdate = () => { 
@@ -2307,17 +2689,63 @@
             });
 
             cinemaRef.on('value', snap => {
-                if(isDragging) return; 
+                if(isDragging) return;
                 const d = snap.val(); if(!d || d.user === mySymbol) return;
                 isRemoteChange = true;
+
+                const remoteTime = (typeof d.time === 'number' && isFinite(d.time)) ? d.time : 0;
+                const remoteState = d.state === 'play' ? 'play' : 'pause';
+                const currentTime = video.currentTime || 0;
+                const timeDiff = Math.abs(currentTime - remoteTime);
+
                 if(d.seekAction) triggerSeekVisual(d.seekAction);
-                if(Math.abs(video.currentTime - d.time) > 2) video.currentTime = d.time;
-                if(d.state === 'play') {
-                    video.play().catch(e => console.log("Auto-play blocked", e));
-                } else if(d.state === 'pause') {
-                    video.pause();
+
+                const isSeek = !!d.seekAction;
+                const shouldSeek = isSeek || (remoteState === 'play' && timeDiff > 3) || (remoteState === 'pause' && timeDiff > 0.5);
+
+                if (shouldSeek) {
+                    const applyRemoteTime = () => {
+                        try { video.currentTime = remoteTime; } catch (e) {}
+                        if (!isNaN(video.duration) && video.duration > 0) {
+                            pBar.style.width = (remoteTime / video.duration) * 100 + "%";
+                        }
+                        document.getElementById('curTime').innerText = formatTime(remoteTime);
+                    };
+
+                    if (video.readyState >= 2) {
+                        applyRemoteTime();
+                    } else {
+                        const onCanPlaySeek = () => {
+                            video.removeEventListener('canplay', onCanPlaySeek);
+                            applyRemoteTime();
+                        };
+                        video.addEventListener('canplay', onCanPlaySeek);
+                    }
                 }
-                setTimeout(() => { isRemoteChange = false; }, 100);
+
+                if (remoteState === 'play') {
+                    const maybePlay = () => {
+                        if (video.paused || shouldSeek) {
+                            video.play().catch(e => console.log("Auto-play blocked", e));
+                        }
+                    };
+
+                    if (video.readyState >= 2) {
+                        maybePlay();
+                    } else {
+                        const onCanPlay = () => {
+                            video.removeEventListener('canplay', onCanPlay);
+                            maybePlay();
+                        };
+                        video.addEventListener('canplay', onCanPlay);
+                    }
+                } else {
+                    if (!video.paused || shouldSeek) {
+                        video.pause();
+                    }
+                }
+
+                setTimeout(() => { isRemoteChange = false; }, 250);
             });
             database.ref('rooms/' + roomID + '/react').on('value', snap => { const d = snap.val(); if(d && d.user !== myName) { showReaction(d.emoji, d.text, d.ani, d.user); database.ref('rooms/' + roomID + '/react').set(null); } });
         }
@@ -2337,7 +2765,7 @@
         }
         function togglePlay() { if(video.paused) video.play(); else video.pause(); showPlaybackRipple(); }
         function seekManual(sec) { let newTime = video.currentTime + sec; if (newTime < 0) newTime = 0; if (newTime > video.duration) newTime = video.duration; video.currentTime = newTime; const act = sec > 0 ? 'right' : 'left'; triggerSeekVisual(act); database.ref('rooms/' + roomID + '/cinema').update({ state: video.paused ? 'pause' : 'play', time: video.currentTime, user: mySymbol, seekAction: act, seekNonce: Math.random() }); }
-        function triggerSeekVisual(dir) { const el = document.getElementById('seek-' + dir); el.classList.remove('seek-animate'); void el.offsetWidth; el.classList.add('seek-animate'); }
+        function triggerSeekVisual(dir) { const el = document.getElementById('seek-' + dir); if (!el) return; el.classList.remove('seek-animate'); void el.offsetWidth; el.classList.add('seek-animate'); }
 
         const progArea = document.getElementById('progArea');
         progArea.addEventListener('mousedown', (e) => { isDragging = true; updateDragUI(e); });
@@ -2349,7 +2777,7 @@
                 const pos = Math.min(Math.max(0, e.clientX - rect.left), rect.width);
                 const percent = pos / rect.width;
                 video.currentTime = percent * video.duration;
-                database.ref('rooms/' + roomID + '/cinema').update({ state: video.paused ? 'pause' : 'play', time: video.currentTime, user: mySymbol });
+                database.ref('rooms/' + roomID + '/cinema').update({ state: video.paused ? 'pause' : 'play', time: video.currentTime, user: mySymbol, seekAction: 'progress', seekNonce: Math.random() });
             }
         });
         
@@ -2421,7 +2849,7 @@
             if(!isDragging) { 
                 const area = document.querySelector('.progress-area'), rect = area.getBoundingClientRect(); 
                 video.currentTime = ((e.clientX - rect.left) / rect.width) * video.duration; 
-                database.ref('rooms/' + roomID + '/cinema').update({ state: video.paused ? 'pause' : 'play', time: video.currentTime, user: mySymbol }); 
+                database.ref('rooms/' + roomID + '/cinema').update({ state: video.paused ? 'pause' : 'play', time: video.currentTime, user: mySymbol, seekAction: 'progress', seekNonce: Math.random() }); 
             } 
         }
         
@@ -2444,7 +2872,7 @@
         function sendChatMessage(i) { 
             const input = document.getElementById(i); 
             if (!input.value.trim()) return; 
-            database.ref('rooms/'+roomID+'/messages').push({ sender: myName, text: input.value.trim(), time: Date.now() }); 
+            database.ref('rooms/'+roomID+'/messages').push({ sender: myName, text: input.value.trim(), time: Date.now(), heart: false }); 
             input.value = ""; 
             // Update icon visibility after clearing input
             if (i === 'chatInput') {
@@ -2456,6 +2884,36 @@
             }
             if(i === 'whisperInput') document.getElementById('whisper-overlay').style.display = 'none'; 
         }
+
+        function sendMovieSelectionMessage(movieName, targetName = '') {
+            if (!roomID || !myName || !movieName) return;
+            const otherSymbol = mySymbol === 'X' ? 'O' : 'X';
+            const payload = {
+                sender: myName,
+                type: 'movie-selection',
+                movieName: movieName,
+                targetName: (targetName && targetName !== 'Partner' && targetName !== 'My Love') ? targetName : '',
+                time: Date.now(),
+                heart: false
+            };
+
+            const pushMessage = () => {
+                database.ref('rooms/' + roomID + '/messages').push(payload).catch(err => console.error('Movie selection message failed:', err));
+            };
+
+            if (payload.targetName) {
+                pushMessage();
+                return;
+            }
+
+            database.ref('rooms/' + roomID + '/player' + otherSymbol).once('value').then(snap => {
+                const name = snap.val();
+                if (name && name !== 'Waiting...' && name !== 'Partner' && name !== 'My Love') {
+                    payload.targetName = name;
+                }
+            }).catch(() => {}).finally(pushMessage);
+        }
+
         let lastDisplayedDate = null;
 
         function addDateHeaderIfNeeded(timestamp) {
@@ -2481,64 +2939,192 @@
             }).replace(/\n/g, '<br>');
         }
 
-        function listenForChat() { 
-            const listenerStartTime = Date.now();
-            database.ref('rooms/'+roomID+'/messages').on('child_added', snap => { 
-                const m = snap.val(); 
-                // Only process messages that are newer than when the listener started
-                // This prevents duplicates from the initial load
-                if (m.time < listenerStartTime) return;
-                
-                addDateHeaderIfNeeded(m.time);
-                const div = document.createElement("div");
-                const timeLabel = new Date(m.time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-                
-                if(m.type === 'memory') {
-                    // Memory message bubble
-                    div.className = `msg memory-letter ${m.sender === myName ? 'me' : 'them'}`;
-                    div.onclick = () => showScrapbook(m.title, m.movie, m.images, m.savedDate);
-                    div.innerHTML = `<span class="wax-seal">💌</span>
-                        <div style="font-family:'Dancing Script', cursive; font-weight:800; color:#444; font-size:1.1rem;">A Shared Memory</div>
-                        <div style="font-size:0.75rem; color:var(--heart-red); font-weight:500;">click to view memory</div>
-                        <div class="msg-time" style="margin-top:12px; position:relative; right:0; bottom:0; text-align:right;">${timeLabel}</div>`;
+        function updateMessageHeart(messageId, heartState) {
+            const msgEl = document.querySelector(`.msg[data-message-id="${messageId}"]`);
+            if (!msgEl) return;
+            const pill = msgEl.querySelector('.heart-pill');
+            if (pill) {
+                const wasHearted = pill.classList.contains('hearted');
+                pill.classList.toggle('hearted', !!heartState);
+                if (heartState && !wasHearted) {
+                    pill.classList.add('heartbeat');
+                    setTimeout(() => pill.classList.remove('heartbeat'), 650);
+
+                    // Add small floating hearts
+                    const pillRect = pill.getBoundingClientRect();
+                    const msgRect = msgEl.getBoundingClientRect();
+                    const directions = [
+                        { x: -25, y: -50 },
+                        { x: 0, y: -55 },
+                        { x: 25, y: -50 },
+                        { x: -10, y: -45 }
+                    ];
+                    for (let i = 0; i < 4; i++) {
+                        const smallHeart = document.createElement('span');
+                        smallHeart.className = 'small-heart';
+                        smallHeart.innerText = '❤️';
+                        smallHeart.style.left = (pillRect.left - msgRect.left + pillRect.width / 2 - 5) + 'px';
+                        smallHeart.style.top = (pillRect.top - msgRect.top) + 'px';
+                        smallHeart.style.setProperty('--tx', directions[i].x + 'px');
+                        smallHeart.style.setProperty('--ty', directions[i].y + 'px');
+                        smallHeart.style.animationDelay = (i * 0.1) + 's';
+                        msgEl.appendChild(smallHeart);
+                        setTimeout(() => smallHeart.remove(), 1000);
+                    }
+
+                    // Show reaction notification if this is my message (someone reacted to my message)
+                    const isMyMessage = msgEl.classList.contains('me');
+                    if (isMyMessage) {
+                        showReactionNotification(partnerName || "Partner", isMyMessage);
+                    }
+
+                    // Play reaction sound with higher volume
+                    // Always play when someone reacts to my message
+                    // Only play when I react to someone else's message if chat is not hidden
+                    if (isMyMessage || !isChatHidden) {
+                        playReactionSound();
+                    }
                 } else {
-                    // Regular text message
-                    div.className = `msg ${m.sender === myName ? 'me' : 'them'}`; 
-                    div.innerHTML = `
-                        <div style="font-size:0.6rem; font-weight:bold; margin-bottom:4px;">${m.sender===myName?'You':m.sender}</div>
-                        <div style="margin-bottom:4px; white-space:pre-wrap;">${linkifyText(m.text)}</div>
-                        <div class="msg-time">${timeLabel}</div>
-                    `;
+                    pill.classList.remove('heartbeat');
                 }
+            }
+        }
 
-                const messageContainer = document.getElementById("chat-messages");
-                messageContainer.appendChild(div); 
-                messageContainer.scrollTop = messageContainer.scrollHeight; 
+        function showReactionNotification(partnerName, isMyMessage) {
+            // Remove any existing notification
+            const existing = document.querySelector('.reaction-notification');
+            if (existing) existing.remove();
 
-                // Add click handlers to in-bubble video links so URL click triggers player load
-                div.querySelectorAll('.video-link-action').forEach(button => {
-                    button.addEventListener('click', e => {
-                        e.preventDefault();
-                        const url = button.dataset.url;
-                        if (url) setVideoSrcByUrl(url);
-                    });
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = 'reaction-notification';
+            notification.textContent = `${partnerName} reacted to your message 💖`;
+
+            // Add to video container
+            const videoContainer = document.getElementById('video-container');
+            if (videoContainer) {
+                videoContainer.appendChild(notification);
+
+                // Show with animation
+                setTimeout(() => notification.classList.add('visible'), 10);
+
+                // Hide after 4 seconds
+                setTimeout(() => {
+                    notification.classList.remove('visible');
+                    setTimeout(() => notification.remove(), 300);
+                }, 4000);
+            }
+        }
+
+        function renderChatMessage(m, key) {
+            if (!m || !key) return;
+            addDateHeaderIfNeeded(m.time);
+            const div = document.createElement('div');
+            div.dataset.messageId = key;
+            const timeLabel = new Date(m.time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const heartPill = `<span class="heart-pill${m.heart ? ' hearted' : ''}">❤</span>`;
+
+            if (m.type === 'memory') {
+                div.className = `msg memory-letter ${m.sender === myName ? 'me' : 'them'}`;
+                div.innerHTML = `<span class="wax-seal">💌</span>
+                    <div style="font-family:'Dancing Script', cursive; font-weight:800; color:#444; font-size:1.1rem;">A Shared Memory</div>
+                    <div style="font-size:0.75rem; color:var(--heart-red); font-weight:500;">click to view memory</div>
+                    <div class="msg-time" style="margin-top:12px; position:relative; right:0; bottom:0; text-align:right;">${timeLabel}</div>${heartPill}`;
+                div.onclick = (event) => {
+                    if (event.target.closest('.heart-pill')) return;
+                    showScrapbook(m.title, m.movie, m.images, m.savedDate);
+                };
+            } else if (m.type === 'movie-selection') {
+                const isOwnMessage = m.sender === myName;
+                const targetName = m.targetName || partnerName;
+                const notificationText = isOwnMessage ? `You picked a movie for ${targetName}` : `${m.sender} picked a movie for you.`;
+
+                div.className = 'msg movie-selection';
+                div.innerHTML = `
+                    <div class="notif-whisper-container">
+                        <div class="whisper-top-row">
+                            <span>${notificationText}</span>
+                        </div>
+                        <div class="notif-movie-name">${m.movieName}</div>
+                    </div>
+                `;
+            } else {
+                div.className = `msg ${m.sender === myName ? 'me' : 'them'}`;
+                div.innerHTML = `
+                    <div style="font-size:0.6rem; font-weight:bold; margin-bottom:4px;">${m.sender===myName?'You':m.sender}</div>
+                    <div style="margin-bottom:4px; white-space:pre-wrap;">${linkifyText(m.text)}</div>
+                    <div class="msg-time">${timeLabel}</div>
+                    ${heartPill}
+                `;
+            }
+
+            const isOwnMessage = m.sender === myName;
+            if (!isOwnMessage) {
+                div.addEventListener('dblclick', (event) => {
+                    if (event.target.closest('.heart-pill')) return;
+                    event.preventDefault(); // Prevent text selection
+                    toggleHeart(key);
                 });
+                div.addEventListener('click', (event) => {
+                    const targetHeart = event.target.closest('.heart-pill');
+                    if (targetHeart) {
+                        event.stopPropagation();
+                        toggleHeart(key);
+                    }
+                });
+            }
 
-                // Only play sound for NEW messages (sent AFTER we joined the room)
-                if (m.sender !== myName && m.time > initialChatLoadTime) {
-                    playSound('message-received.mp3');
+            const messageContainer = document.getElementById('chat-messages');
+            messageContainer.appendChild(div);
+            messageContainer.scrollTop = messageContainer.scrollHeight;
+
+            div.querySelectorAll('.video-link-action').forEach(button => {
+                button.addEventListener('click', e => {
+                    e.preventDefault();
+                    const url = button.dataset.url;
+                    if (url) setVideoSrcByUrl(url);
+                });
+            });
+
+            if (m.sender !== myName && m.time > initialChatLoadTime) {
+                playSound('message-received.mp3');
+            }
+
+            if (m.sender !== myName && (Date.now() - m.time < 5000)) {
+                if (document.fullscreenElement || isChatHidden) {
+                    spawnPetals();
+                    const popup = document.getElementById('fs-message-popup');
+                    popup.innerHTML = `💌 <b>${m.sender}:</b> ${m.type === 'memory' ? 'Shared a memory' : m.text}`;
+                    popup.classList.add('visible');
+                    setTimeout(() => popup.classList.remove('visible'), 5000);
                 }
+            }
+        }
 
-                if (m.sender !== myName && (Date.now() - m.time < 5000)) { 
-                    if (document.fullscreenElement || isChatHidden) { 
-                        spawnPetals(); 
-                        const popup = document.getElementById('fs-message-popup');
-                        popup.innerHTML = `💌 <b>${m.sender}:</b> ${m.type === 'memory' ? 'Shared a memory' : m.text}`;
-                        popup.classList.add('visible');
-                        setTimeout(() => popup.classList.remove('visible'), 5000);
-                    } 
-                } 
-            }); 
+        function listenForChat() {
+            const listenerStartTime = Date.now();
+            database.ref('rooms/'+roomID+'/messages').on('child_added', snap => {
+                const m = snap.val();
+                if (!m || m.time < listenerStartTime) return;
+                renderChatMessage(m, snap.key);
+            });
+
+            database.ref('rooms/'+roomID+'/messages').on('child_changed', snap => {
+                const m = snap.val();
+                if (!m) return;
+                updateMessageHeart(snap.key, !!m.heart);
+            });
+        }
+
+        function toggleHeart(messageKey, forceState) {
+            if (!messageKey || !roomID) return;
+            const msgRef = database.ref('rooms/' + roomID + '/messages/' + messageKey);
+            msgRef.once('value').then(snap => {
+                const current = snap.val();
+                if (!current) return;
+                const nextHeart = typeof forceState === 'boolean' ? forceState : !current.heart;
+                msgRef.update({ heart: nextHeart }).catch(err => console.error('toggleHeart error:', err));
+            }).catch(err => console.error('toggleHeart fetch failed:', err));
         }
         
         let tOut; 
@@ -2575,7 +3161,7 @@
                 hideRomanticMovieOverlay();
                 return;
             }
-            showRomanticMovieOverlay();
+            showRomanticMovieOverlay(true); // Force reload when changing movie
         }
 
         // --- Romantic movie selection bridging logic ---
@@ -2602,6 +3188,23 @@
             database.ref('rooms/' + roomID + '/lastPlayback').set(payload).catch(() => {});
         }
 
+        let lastSavedVideoStateTime = null;
+        let hasSavedVideoStateLoaded = false;
+
+        function showSaveStateNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'save-state-notif';
+            notification.textContent = message;
+            const container = document.getElementById('video-container') || document.body;
+            container.appendChild(notification);
+
+            void notification.offsetWidth;
+            notification.classList.add('visible');
+
+            setTimeout(() => notification.classList.remove('visible'), 2500);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
         function saveVideoState() {
             if (!roomID || !video || !video.src) {
                 alert('No video is currently playing!');
@@ -2623,19 +3226,9 @@
 
             // Save to database, discarding any previous save
             database.ref('rooms/' + roomID + '/savedVideoState').set(payload).then(() => {
-                // Show feedback (smooth transition and requested velvet berry style)
-                const notification = document.createElement('div');
-                notification.className = 'save-state-notif';
-                notification.textContent = `💾 Saved! Ready to continue at ${video.currentTime.toFixed(1)}s`;
-                const container = document.getElementById('video-container') || document.body;
-                container.appendChild(notification);
-
-                // force reflow so transition from 0 to visible works
-                void notification.offsetWidth;
-                notification.classList.add('visible');
-
-                setTimeout(() => notification.classList.remove('visible'), 2500);
-                setTimeout(() => notification.remove(), 3000);
+                lastSavedVideoStateTime = payload.savedAt;
+                const author = payload.savedBy === myName ? 'You' : payload.savedBy || 'Someone';
+                showSaveStateNotification(`💾 ${author} saved the movie at ${payload.timestamp.toFixed(1)}s`);
             }).catch((err) => {
                 alert('Failed to save: ' + (err.message || 'Unknown error'));
             });
@@ -2652,7 +3245,7 @@
             return cleaned;
         }
 
-        function setVideoSrcByUrl(url) {
+        function setVideoSrcByUrl(url, isRemote = false) {
             const validatedUrl = getValidatedVideoUrl(url);
             if (!validatedUrl) {
                 console.warn('Invalid video URL passed:', url);
@@ -2663,6 +3256,16 @@
             document.getElementById('subtitle-ghost').innerHTML = "";
             isReadyAnimShown = false;
             clearTimeout(videoLoadingTimeout);
+
+            // Immediately update the local player so it doesn't wait on the DB round trip.
+            if ((video.currentSrc || video.src || "") !== validatedUrl) {
+                try {
+                    video.pause();
+                } catch (e) {}
+                video.src = validatedUrl;
+                video.load();
+            }
+
             database.ref('rooms/' + roomID).update({
                 videoSrc: validatedUrl,
                 subtitleSrc: "",
@@ -2671,14 +3274,23 @@
                 loadingX: true,
                 loadingO: true
             });
-            // persist selected video immediately
-            database.ref('rooms/' + roomID + '/lastPlayback').set({
-                videoSrc: validatedUrl,
-                time: 0,
-                state: 'pause',
-                updatedAt: Date.now(),
-                savedBy: myName || ""
-            }).catch(() => {});
+            // Reset shared playback state for the new video to avoid stale sync conflicts - only if local action
+            if (!isRemote) {
+                database.ref('rooms/' + roomID + '/cinema').update({
+                    state: 'pause',
+                    time: 0,
+                    user: mySymbol,
+                    seekAction: 'newVideo'
+                }).catch(() => {});
+                // persist selected video immediately
+                database.ref('rooms/' + roomID + '/lastPlayback').set({
+                    videoSrc: validatedUrl,
+                    time: 0,
+                    state: 'pause',
+                    updatedAt: Date.now(),
+                    savedBy: myName || ""
+                }).catch(() => {});
+            }
             
             // Set timeout to force hide loader if video doesn't load within time limit
             clearTimeout(videoLoadingTimeout);
@@ -2860,7 +3472,7 @@
             });
         }
 
-        function showRomanticMovieOverlay() {
+        function showRomanticMovieOverlay(forceReload = false) {
             const modal = document.getElementById('romantic-movie-modal');
             if(!modal || romanticModalOpen) return;
 
@@ -2888,6 +3500,17 @@
             if (privateArea) privateArea.style.display = 'none';
             if (privateInput) privateInput.value = '';
             if (privatePlayBtn) privatePlayBtn.style.display = 'none';
+
+            // Check if we have cached movies and not forcing a reload
+            if (romanticAllMovies.length > 0 && !forceReload) {
+                // Show cached movies immediately
+                loadingSection.style.display = 'none';
+                searchWrapper.style.display = 'block';
+                movieList.style.display = 'block';
+                movieList.innerHTML = "";
+                renderRomanticMovies(romanticAllMovies);
+                return;
+            }
 
             statusEl.innerText = "Searching for our movies...";
             loadingSection.style.display = 'block';
@@ -2991,41 +3614,179 @@
                 return;
             }
 
-            list.forEach((m, i) => {
-                const card = document.createElement('div');
-                card.className = 'romantic-movie-card';
-                card.style.animationDelay = `${i * 0.05}s`;
+            const groupedFolders = {};
+            const standalones = [];
 
-                const url = `https://archive.org/download/${ROMANTIC_ITEM_ID}/${encodeURIComponent(m.name)}`;
-                card.dataset.videoUrl = url;
-
-                card.innerHTML = `
-                    <div class="romantic-movie-icon">🎞️</div>
-                    <div class="romantic-movie-title">${m.name}</div>
-                `;
-
-                card.addEventListener('click', () => {
-                    // Debounce clicks
-                    const now = Date.now();
-                    if (now - lastMovieSelectionTime < VIDEO_SELECTION_DEBOUNCE) return;
-                    lastMovieSelectionTime = now;
+            list.forEach(m => {
+                const cleanName = m.name.replace('.mp4', '');
+                
+                if (cleanName.includes('_')) {
+                    const [folderName, linkName] = cleanName.split('_');
                     
-                    const chosenUrl = card.dataset.videoUrl;
-                    if(chosenUrl) {
-                        database.ref('rooms/' + roomID).update({ modalOpen: false });
-                        setVideoSrcByUrl(chosenUrl);
-                    }
-                    hideRomanticMovieOverlay();
-                });
-
-                container.appendChild(card);
+                    if (!groupedFolders[folderName]) groupedFolders[folderName] = [];
+                    groupedFolders[folderName].push({ name: linkName, fullName: m.name });
+                } else {
+                    standalones.push(m);
+                }
             });
+
+            const searchTerm = (document.getElementById('movie-search')?.value || '').toLowerCase().trim();
+
+            // Generate alternative search terms for smart episode matching
+            const searchTerms = [searchTerm];
+            
+            // Check for episode patterns and add alternatives
+            const episodeMatch = searchTerm.match(/episode\s+(\d+)/i);
+            if (episodeMatch) {
+                const num = parseInt(episodeMatch[1]);
+                if (num >= 1 && num <= 9) {
+                    // For 1-9, also search for 01-09
+                    searchTerms.push(searchTerm.replace(/\bepisode\s+\d+/i, `episode 0${num}`));
+                }
+                // For 10+, don't add 0XX alternatives to avoid matching invalid numbers
+            }
+
+            // Render Folders
+            const folderNames = Object.keys(groupedFolders);
+            folderNames.forEach((folderName, folderIndex) => {
+                const folderNameKey = folderName.replace(/_/g, ' ').toLowerCase();
+                const episodeItems = groupedFolders[folderName];
+                const openOnSearch = searchTerm && (searchTerms.some(term => folderNameKey.includes(term)) || episodeItems.some(item => searchTerms.some(term => (`${folderNameKey} ${item.name.replace(/_/g, ' ').toLowerCase()}`).includes(term) || item.name.replace(/_/g, ' ').toLowerCase().includes(term))));
+
+                const folderDiv = document.createElement('div');
+                folderDiv.className = openOnSearch ? 'folder open' : 'folder';
+                folderDiv.style.animationDelay = `${folderIndex * 0.05}s`;
+                folderDiv.innerHTML = `
+                    <div class="folder-header" onclick="toggleFolder(this.parentElement)">
+                        <span class="folder-icon">📂</span>
+                        <span class="folder-name">${folderName}</span>
+                        <span class="arrow-icon">▶</span>
+                    </div>
+                    <div class="episode-list">
+                        ${episodeItems.map((item, epIndex) => `
+                            <div class="episode-item" style="animation-delay: ${(folderIndex * 0.05) + ((epIndex + 1) * 0.03)}s" onclick="playRomanticMovie('${item.fullName.replace(/'/g, "\\'")}')">
+                                ${item.name}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(folderDiv);
+            });
+
+            // Render Standalones
+            standalones.forEach((m, i) => {
+                const movieDiv = document.createElement('div');
+                movieDiv.className = 'standalone-link';
+                movieDiv.style.animationDelay = `${(folderNames.length + i) * 0.05}s`;
+                movieDiv.onclick = () => playRomanticMovie(m.name);
+                movieDiv.innerHTML = `
+                    <span class="link-icon">🎞️</span>
+                    <span class="folder-name">${m.name.replace('.mp4', '')}</span>
+                `;
+                container.appendChild(movieDiv);
+            });
+        }
+
+        function playRomanticMovie(movieName) {
+            const now = Date.now();
+            if (now - lastMovieSelectionTime < VIDEO_SELECTION_DEBOUNCE) return;
+            lastMovieSelectionTime = now;
+            
+            const cleanFileName = movieName.replace(/\.mp4$/i, '');
+            const url = `https://archive.org/download/${ROMANTIC_ITEM_ID}/${encodeURIComponent(movieName)}`;
+            database.ref('rooms/' + roomID).update({ modalOpen: false });
+            sendMovieSelectionMessage(cleanFileName, partnerName);
+            setVideoSrcByUrl(url);
+            hideRomanticMovieOverlay();
+        }
+
+        function toggleFolder(element) {
+            document.querySelectorAll('.folder').forEach(f => {
+                if (f !== element) f.classList.remove('open');
+            });
+            element.classList.toggle('open');
         }
 
         function filterRomanticMovies() {
             const q = (document.getElementById('movie-search').value || '').toLowerCase();
-            const filtered = romanticAllMovies.filter(m => m.name.toLowerCase().includes(q));
-            renderRomanticMovies(filtered);
+            
+            // If search is empty, show all movies
+            if (!q.trim()) {
+                renderRomanticMovies(romanticAllMovies);
+                return;
+            }
+
+            // Generate alternative search terms for smart episode matching
+            const searchTerms = [q];
+            
+            // Check for episode patterns and add alternatives
+            const episodeMatch = q.match(/episode\s+(\d+)/i);
+            if (episodeMatch) {
+                const num = parseInt(episodeMatch[1]);
+                if (num >= 1 && num <= 9) {
+                    // For 1-9, also search for 01-09
+                    searchTerms.push(q.replace(/\bepisode\s+\d+/i, `episode 0${num}`));
+                }
+                // For 10+, don't add 0XX alternatives to avoid matching invalid numbers
+            }
+
+            // Group all movies into folders and standalones
+            const groupedFolders = {};
+            const standalones = [];
+
+            romanticAllMovies.forEach(m => {
+                const cleanName = m.name.replace('.mp4', '');
+                
+                if (cleanName.includes('_')) {
+                    const [folderName, linkName] = cleanName.split('_');
+                    
+                    if (!groupedFolders[folderName]) {
+                        groupedFolders[folderName] = [];
+                    }
+                    groupedFolders[folderName].push({ name: linkName, fullName: m.name });
+                } else {
+                    standalones.push(m);
+                }
+            });
+
+            const filteredMovies = [];
+
+            // Search in folders
+            for (const folderName in groupedFolders) {
+                const cleanFolderName = folderName.replace(/_/g, ' ');
+                const folderMatches = searchTerms.some(term => cleanFolderName.toLowerCase().includes(term));
+
+                if (folderMatches) {
+                    // Folder name matches: include all episodes
+                    groupedFolders[folderName].forEach(episode => {
+                        filteredMovies.push({ name: `${folderName}_${episode.name}.mp4` });
+                    });
+                } else {
+                    // Check if any episodes match (including combined folder+episode search)
+                    const matchingEpisodes = groupedFolders[folderName].filter(episode => {
+                        const cleanEpisodeName = episode.name.replace(/_/g, ' ');
+                        const cleanCombined = `${cleanFolderName} ${cleanEpisodeName}`;
+                        return searchTerms.some(term => cleanEpisodeName.toLowerCase().includes(term) || cleanCombined.toLowerCase().includes(term));
+                    });
+
+                    // If episodes match, include only those episodes
+                    if (matchingEpisodes.length > 0) {
+                        matchingEpisodes.forEach(episode => {
+                            filteredMovies.push({ name: `${folderName}_${episode.name}.mp4` });
+                        });
+                    }
+                }
+            }
+
+            // Search in standalones
+            standalones.forEach(m => {
+                const cleanMovieName = m.name.replace('.mp4', '').replace(/_/g, ' ');
+                if (searchTerms.some(term => cleanMovieName.toLowerCase().includes(term))) {
+                    filteredMovies.push(m);
+                }
+            });
+
+            renderRomanticMovies(filteredMovies);
         }
 
         function playPrivateLinkMovie(url) {
@@ -3144,7 +3905,7 @@
                 const p = Object.values(s.val() || {});
                 if(!movie || !title || p.length === 0) return alert("Fill everything ❤️");
                 database.ref('rooms/'+roomID+'/messages').push({ 
-                    sender: myName, type: 'memory', title: title, movie: movie, images: p, time: Date.now(), savedDate: dateStr
+                    sender: myName, type: 'memory', title: title, movie: movie, images: p, time: Date.now(), savedDate: dateStr, heart: false
                 });
                 requestCloseMemoryModal();
             });
@@ -3176,6 +3937,12 @@
         }
         function startHearts() { spawnHeart(); heartInterval = setInterval(spawnHeart, 500); }
         function closeScrapbook() { document.getElementById('scrapbook-view').style.display = 'none'; clearInterval(heartInterval); document.getElementById('scrapbook-heart-container').innerHTML = ''; }
+
+        function playReactionSound() {
+            const audio = new Audio('chat-reaction.mp3');
+            audio.volume = 0.32; // Match volume with other sounds
+            audio.play().catch(e => console.log('Reaction sound play failed:', e));
+        }
 
         function setupInputVisibility() {
             const input = document.getElementById('chatInput');
